@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+    <main class="mx-auto box-border grid grid-rows-[auto_1fr_auto] min-h-dvh bg-white p-7  max-w-[1000px]">
+        <header>Empleados</header>
+        <section>
+            <form th:action="@{/newEmploye}" th:object="${employe}" method="post" class="space-y-4">
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Nombre</label>
+                    <input type="text" th:field="*{first_name}"
+                        class="mt-1 w-full rounded border-1 border-gray-300 focus:ring-blue-500 focus:border-blue-500 outline-0 h-[34px] p-1" required>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Apellido</label>
+                    <input type="text" th:field="*{last_name}"
+                        class="mt-1 w-full rounded border-1 border-gray-300 focus:ring-blue-500 focus:border-blue-500 outline-0 h-[34px] p-1" required>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Dirección</label>
+                    <input type="text" th:field="*{address}"
+                        class="mt-1 w-full rounded border-1 border-gray-300 focus:ring-blue-500 focus:border-blue-500 outline-0 h-[34px] p-1" required>
+                </div>
+
+                <div>
+                    <label class="block text-sm font-medium text-gray-700">Cargo</label>
+                    <select name="positionId"
+                        class="mt-1 w-full rounded border-1 border-gray-300 focus:ring-blue-500 focus:border-blue-500 outline-0 h-[34px] p-1" required>
+                        <option value="" di1sabled selected>Seleccione un cargo</option>
+                        <option th:each="p : ${positions}" th:value="${p.id}" th:text="${p.name}">
+                        </option>
+                    </select>
+                </div>
+
+                <div class="flex justify-between items-center pt-4">
+                    <a th:href="@{/}" class="text-gray-600 hover:text-gray-900">
+                        ← Volver
+                    </a>
+                    <button type="submit" class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700 transition">
+                        Guardar
+                    </button>
+                </div>
+
+            </form>
+        </section>
+        <footer>Elkin Garzon</footer>
+    </main>
+</body>
+
+</html>

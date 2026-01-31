@@ -1,0 +1,66 @@
+<!doctype html>
+<html>
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body>
+    <main class="mx-auto box-border grid grid-rows-[auto_1fr_auto] min-h-dvh bg-white p-7  max-w-[1000px]">
+        <header>Empleados</header>
+        <section>
+            <section class="my-5">
+                <a th:href="@{/employees/new}"
+                    class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700 transition">Nuevo empleado</a>
+            </section>
+
+            <form class="grid grid-cols-1 md:grid-cols-4 gap-4 my-5 items-center"
+                  th:action="@{/filter}" th:object="${positionId}"
+                    method="post" >
+
+                <label class="block text-sm font-medium text-gray-700">Cargo</label>
+
+                <select name="positionId"
+                        class="mt-1 w-full rounded border-1 border-gray-300 focus:ring-blue-500 focus:border-blue-500 outline-0 h-[34px] p-1"
+                        required>
+                    <option value="" disabled selected>Seleccione un cargo</option>
+                    <option th:each="p : ${positions}"
+                            th:value="${p.id}"
+                            th:text="${p.name}">
+                    </option>
+                </select>
+
+                <section>
+                    <button type="submit"
+                            class="bg-blue-600 text-white px-6 py-2 rounded hover:bg-blue-700 transition">
+                        Buscar
+                    </button>
+                </section>
+            </form>
+
+            <table class="min-w-full text-sm text-left">
+                <thead class="bg-gray-200 text-gray-700 uppercase text-xs">
+                    <tr>
+                        <th class="px-6 py-3">Nombre</th>
+                        <th class="px-6 py-3">Apellido</th>
+                        <th class="px-6 py-3">Dirección</th>
+                        <th class="px-6 py-3">Cargo</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr th:each="user : ${users}" class="border-b hover:bg-gray-50">
+                        <td class="px-6 py-4" th:text="${user.first_name}"></td>
+                        <td class="px-6 py-4" th:text="${user.last_name}"></td>
+                        <td class="px-6 py-4" th:text="${user.address}"></td>
+                        <td class="px-6 py-4 font-medium text-blue-600" th:text="${user.position.name}"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+        <footer>Elkin Garzon</footer>
+    </main>
+</body>
+
+</html>
